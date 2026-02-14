@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>وعي - الفيديوهات</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            direction: rtl;
+        }
+
+        .header {
+            background: #2c3e50;
+            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .nav-right-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .logoimg img {
+            height: 40px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #4a635d;
+        }
+
+        .auth-btns {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-logout, .btn-join {
+            padding: 8px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-logout {
+            background: transparent;
+            color: white;
+            border: 1px solid white;
+        }
+
+        .btn-join {
+            background: #4a635d;
+            color: white;
+        }
+
+        .btn-logout:hover, .btn-join:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .menu-toggle, .close-menu {
+            display: none;
+        }
+
+        .page-title {
+            text-align: center;
+            font-size: 3rem;
+            margin: 20px 0;
+            color: #2c3e50;
+        }
+
+        .layout {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 30px;
+        }
+
+        .sidebar {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            height: fit-content;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h4 {
+            margin-bottom: 15px;
+            color: #2c3e50;
+            font-size: 1.1rem;
+        }
+
+        .radio-group {
+            margin-bottom: 25px;
+        }
+
+        .radio-item {
+            display: block;
+            margin-bottom: 10px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+
+        .radio-item:hover {
+            background: #f0f0f0;
+        }
+
+        .radio-item input {
+            margin-left: 8px;
+            cursor: pointer;
+        }
+
+        .btn-search {
+            width: 100%;
+            padding: 12px;
+            background: #4a635d;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-search:hover {
+            background: #3a4d47;
+            transform: translateY(-2px);
+        }
+
+        .main-content {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .featured-card {
+            margin-bottom: 30px;
+        }
+
+        .video-thumbnail-container {
+            position: relative;
+            background: #000;
+            height: 350px;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-bottom: 15px;
+        }
+
+        #video-image {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            opacity: 0.6;
+        }
+
+        .play-button-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .play-button-overlay:hover {
+            transform: translate(-50%, -50%) scale(1.1);
+        }
+
+        .video-duration {
+            position: absolute;
+            bottom: 10px;
+            right: 15px;
+            color: white;
+            background: rgba(0,0,0,0.7);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .card-header h2 {
+            font-size: 1.5rem;
+            color: #2c3e50;
+            margin-bottom: 5px;
+        }
+
+        .card-header p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+
+        .btn-full {
+            background: #4a635d;
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1rem;
+        }
+
+        .btn-full:hover {
+            background: #3a4d47;
+            transform: translateY(-2px);
+        }
+
+        #suggested-videos {
+            display: grid;
+            gap: 15px;
+        }
+
+        .suggestion-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+
+        .suggestion-card:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .suggestion-card button {
+            background: #4a635d;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .suggestion-card button:hover {
+            background: #3a4d47;
+        }
+
+        iframe {
+            border: none;
+            border-radius: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .menu-toggle {
+                display: block;
+                cursor: pointer;
+            }
+
+            .menu-toggle span {
+                display: block;
+                width: 25px;
+                height: 3px;
+                background: white;
+                margin: 5px 0;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                height: 100vh;
+                width: 70%;
+                background: #2c3e50;
+                flex-direction: column;
+                padding: 60px 20px;
+                transition: right 0.3s;
+                z-index: 1000;
+            }
+
+            .nav-links.open {
+                right: 0;
+            }
+
+            .close-menu {
+                display: block;
+                position: absolute;
+                top: 20px;
+                right: 20px;
+                font-size: 2rem;
+                color: white;
+                cursor: pointer;
+            }
+
+            .page-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<header class="header">
+    <nav class="header-content">
+        <div class="nav-right-section">
+            <div class="menu-toggle" id="mobile-menu">
+                <span></span><span></span><span></span>
+            </div>
+            <div class="logoimg">
+                <img src="/data/logo.png" alt="لوجو" onerror="this.style.display='none'">
+            </div>
+            <ul class="nav-links" id="nav-list">
+                <div class="close-menu" id="close-btn">&times;</div>
+                <li><a href="#">الصفحة الرئيسية</a></li>
+                <li><a href="#" class="active">الأقسام</a></li>
+                <li><a href="#">عن وعي</a></li>
+                <li><a href="#">تواصل معنا</a></li>
+                <li><a href="#">رؤية وعي</a></li>
+            </ul>
+        </div>
+        <div class="auth-btns">
+            <button class="btn-logout">تسجيل خروج</button>
+            <button class="btn-join">انضم إلينا</button>
+        </div>
+    </nav>
+</header>
+
+<h1 class="page-title">الفيديوهات</h1>
+
+<div class="layout">
+    <aside class="sidebar">
+        <h4>نوع الفيديو</h4>
+        <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="type" value="psychology" checked> علم النفس</label>
+            <label class="radio-item"><input type="radio" name="type" value="anxiety"> التفكير والقلق</label>
+            <label class="radio-item"><input type="radio" name="type" value="addiction"> الادمان</label>
+        </div>
+
+        <h4>مدة الفيديو</h4>
+        <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="duration" value="short"> قصير</label>
+            <label class="radio-item"><input type="radio" name="duration" value="medium" checked> متوسط</label>
+            <label class="radio-item"><input type="radio" name="duration" value="long"> طويل</label>
+        </div>
+
+        <h4>مقدم الفيديو</h4>
+        <div class="radio-group">
+            <label class="radio-item"><input type="radio" name="presenter" value="doctor" checked> دكتور</label>
+            <label class="radio-item"><input type="radio" name="presenter" value="specialist"> اخصائي نفسي</label>
+            <label class="radio-item"><input type="radio" name="presenter" value="any"> لا يهم</label>
+        </div>
+
+        <button class="btn-search">بحث</button>
+    </aside>
+
+    <main class="main-content">
+        <div class="featured-card">
+            <div id="video-display-area" class="video-thumbnail-container">
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect fill='%234a635d' width='800' height='400'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='24' font-family='Arial'%3Eاختر فيديو للبدء%3C/text%3E%3C/svg%3E" alt="Video Thumbnail" id="video-image">
+                
+                <div class="play-button-overlay" id="play-overlay">
+                    <svg width="70" height="70" viewBox="0 0 100 100">
+                        <circle cx="50" cy="50" r="45" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="2"/>
+                        <polygon points="40,30 70,50 40,70" fill="white"/>
+                    </svg>
+                </div>
+                <span id="video-duration-tag" class="video-duration">0:00</span>
+            </div>
+
+            <div class="card-header">
+                <div>
+                    <h2 id="video-title">اختر فيديو للبدء</h2>
+                    <p id="video-presenter">اسم الدكتور سيظهر هنا</p>
+                </div>
+                <button class="btn-full" id="btn-start-video">تشغيل الفيديو</button>
+            </div>
+        </div>
+
+        <h3 style="margin: 30px 0 15px 0;">فيديوهات قد تهمك</h3>
+        <div id="suggested-videos">
+            <div class="suggestion-card">
+                <p>اهمية النوم وتأثيره على الضغط النفسي <br> <strong>د/ محمد عبدالله</strong></p>
+                <button>مشاهدة</button>
+            </div>
+        </div>
+    </main>
+</div>
+
+<script>
+const videos = [
+    // علم النفس 
+    { 
+        type: "psychology", duration: "short", presenter: "doctor",
+        title: "من هو المعالج النفسي", 
+        presenterName: "د/ أحمد هارون", 
+        image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect fill='%234a635d' width='800' height='400'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='20' font-family='Arial'%3Eعلم النفس%3C/text%3E%3C/svg%3E", 
+        time: "3:37",
+        videoUrl: "https://www.youtube.com/embed/bjThMze1fNc?si=k-WIpaMISHB_Ltuv"
+    },
+    { 
+        type: "psychology", duration: "short", presenter: "specialist",
+        title: "الدكتور النفسي ولا الثيرابيست ولا اللايف كوتش ؟", 
+        presenterName: "اية شعيب", 
+        image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect fill='%234a635d' width='800' height='400'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='20' font-family='Arial'%3Eعلم النفس%3C/text%3E%3C/svg%3E",
+        time: "9:01",
+        videoUrl: "https://www.youtube.com/embed/kujuQxRy2cE?si=g30WOfBIb7fCdpXg" 
+    },
+    { 
+        type: "psychology", duration: "short", presenter: "any",
+        title: "7 أسرار تجعلك تحترف فن الكلام في 10 دقائق", 
+        presenterName: "سائد يونس", 
+        image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect fill='%234a635d' width='800' height='400'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='20' font-family='Arial'%3Eعلم النفس%3C/text%3E%3C/svg%3E", 
+        time: "10:56",
+        videoUrl: "https://www.youtube.com/embed/mqe9BSPAAfY?si=82QmZD_F4gPhEf03"
+    },
+    { 
+        type: "psychology", duration: "medium", presenter: "doctor",
+        title: "الحياة المؤجلة .. التي لا تأتي أبدا !", 
+        presenterName: "د/عماد رشاد عثمان", 
+        image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect fill='%234a635d' width='800' height='400'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='20' font-family='Arial'%3Eعلم النفس%3C/text%3E%3C/svg%3E",
+        time: "12:12",
+        videoUrl: "https://www.youtube.com/embed/xS7fChviM0o?si=BCbDQ6bkj19XahZe" 
+    },
+    { 
+        type: "psychology", duration: "medium", presenter: "specialist",
+        title: "احذر فن قلب الترابيزة", 
+        presenterName: "أ/كريم اسماعيل", 
+        image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect fill='%234a635d' width='800' height='400'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='20' font-family='Arial'%3Eعلم النفس%3C/text%3E%3C/svg%3E", 
+        time: "28:45",
+        videoUrl: "https://www.youtube.com/embed/HTyT3iujoPw?si=rYgZnBUAxV8C5OHF"
+    },
+    { 
+        type: "psychology", duration: "medium", presenter: "any",
+        title: "لغة الجسد - Body language", 
+        presenterName: "El Zatoona-مايكل راشد", 
+        image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect fill='%234a635d' width='800' height='400'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='20' font-family='Arial'%3Eعلم النفس%3C/text%3E%3C/svg%3E",
+        time: "14:57",
+        videoUrl: "https://www.youtube.com/embed/fRtUv9dFirI?si=yW08CZ4TtZIQ5X_z" 
+    },
+    { 
+        type: "psychology", duration: "long", presenter: "doctor",
+        title: "حول مجموعات الدعم", 
+        presenterName: "د/ عماد رشاد عثمان", 
+        image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect fill='%234a635d' width='800' height='400'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='20' font-family='Arial'%3Eعلم النفس%3C/text%3E%3C/svg%3E",
+        time: "37:48",
+        videoUrl: "https://www.youtube.com/embed/PYJ0afqRr04?si=3sadOAiKYazr99p"
+    },
+    { 
+        type: "psychology", duration: "long", presenter: "specialist",
+        title: "كيف نتعامل مع الأيام الصعبة في حياتنا؟", 
+        presenterName: "أ.طارق العصيمي", 
+        image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect fill='%234a635d' width='800' height='400'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='20' font-family='Arial'%3Eعلم النفس%3C/text%3E%3C/svg%3E",
+        time: "1:08:21",
+        videoUrl: "https://www.youtube.com/embed/3iXkcpzjIlk?si=tggPBAlRKu32FM7Z" 
+    },
+    { 
+        type: "psychology", duration: "long", presenter: "any",
+        title: "تخيل الحياة بدون صديق", 
+        presenterName: "أ/كريم اسماعيل", 
+        image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect fill='%234a635d' width='800' height='400'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='20' font-family='Arial'%3Eعلم النفس%3C/text%3E%3C/svg%3E", 
+        time: "41:06",
+        videoUrl: "https://www.youtube.com/embed/UMr9KYdWyI0?si=kodZ8F07_WoYG0I"
+    },
+
+    // التفكير والقلق
+    { 
+        type: "anxiety", duration: "short", presenter: "doctor",
+        title: "كيف تتخلص من الأفكار السلبية والوسواس نهائياً", 
+        presenterName: "د/إبراهيم الفقي", 
+        image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect fill='%23e67e22' width='800' height='400'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='20' font-family='Arial'%3Eالتفكير والقلق%3C/text%3E%3C/svg%3E",
+        time: "12:33",
+        videoUrl: "https://www.youtube.com/embed/dv5nhlrt4gY?si=hxsZpBfSyHob6Szk" 
+    },
+    { 
+        type: "anxiety", duration: "short", presenter: "specialist",
+        title: "علاج القلق بـ 3 خطوات عملية", 
+        presenterName: "أ / شيرين ابراهيم", 
+        image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect fill='%23e67e22' width='800' height='400'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='20' font-family='Arial'%3Eالتفكير والقلق%3C/text%3E%3C/svg%3E", 
+        time: "3:25",
+        videoUrl: "https://www.youtube.com/embed/xq5_vQ6U7ss?si=F4zorXIzfLBKJqYQ"
+    },
+    { 
+        type: "anxiety", duration: "short", presenter: "any",
+        title: "التفكير الزائد: كيف تتخلص منه وتعيش براحة نفسية؟", 
+        presenterName: "قناة WAKE UP", 
+        image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect fill='%23e67e22' width='800' height='400'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='20' font-family='Arial'%3Eالتفكير والقلق%3C/text%3E%3C/svg%3E",
+        time: "9:26",
+        videoUrl: "https://www.youtube.com/embed/6-yvOKvxl6U?si=GF8CHfF4lAEcT1hz" 
+    },
+    { 
+        type: "anxiety", duration: "medium", presenter: "doctor",
+        title: "الخوف من أن أكون نفسي .. كما أنا", 
+        presenterName: "د/ عماد رشاد عثمان", 
+        image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect fill='%23e67e22' width='800' height='400'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='20' font-family='Arial'%3Eالتفكير والقلق%3C/text%3E%3C/svg%3E", 
+        time: "17:20",
+        videoUrl: "https://www.youtube.com/embed/s-to01r9D20?si=EGN_VHI01UXqYB6C"
+    },
+    { 
+        type: "anxiety", duration: "medium", presenter: "specialist",
+        title: "تعرف على صوت قلقك", 
+        presenterName: "أ/أسامة الجامع", 
+        image: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='400'%3E%3Crect fill='%23e67e22' width='800' height='400'/%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dy='.3em' fill='white' font-size='20' font-family='Arial'%3Eالتفكير والقلق%3C/text%3E%3C/svg%3E",
+        time: "1:07:46",
+        videoUrl: "https://www.youtube.com/embed/TeuGMM5vzaE?si=P
